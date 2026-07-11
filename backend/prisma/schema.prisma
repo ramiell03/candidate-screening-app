@@ -1,0 +1,194 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// =======================
+// USER & ROLES
+// =======================
+
+model User {
+  id            String  @id @default(uuid())
+  email         String  @unique
+  name          String
+  phone         String?
+  profilePicUrl String?
+  passwordHash  String
+  role          Role    @default(CANDIDATE)
+
+  candidateProfile CandidateProfile?
+  recruiterProfile RecruiterProfile?
+  postedJobs       Job[]
+
+  isActive        Boolean          @default(true)
+  is2faEnabled    Boolean          @default(false)
+  secret2fa       String?
+  twoFactorMethod TwoFactorMethod?
+  twoFactorCode   String?
+  twoFactorExpiry DateTime?
+  failedAttempts  Int              @default(0)
+  lockedUntil     DateTime?
+  refreshToken    String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// =======================
+// CANDIDATE PROFILE
+// =======================
+
+model CandidateProfile {
+  id     String @id @default(uuid())
+  userId String @unique
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  bio              String?
+  location         String?
+  dateOfBirth      DateTime?
+  yearsExperience  Int?
+  education        String?
+  profileCompleted Boolean   @default(false)
+
+  resumes      Resume[]
+  applications JobApplication[]
+
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
+  companyFollowers CompanyFollower[]
+}
+
+// =======================
+// RESUME
+// =======================
+
+model Resume {
+  id          String           @id @default(uuid())
+  candidateId String
+  candidate   CandidateProfile @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+
+  applications     JobApplication[]
+  originalName     String
+  fileUrl          String
+  extractedText    String?          @db.Text
+  parsedSkills     String?          @db.Text
+  parsedExperience String?          @db.Text
+
+  uploadedAt DateTime @default(now())
+}
+
+// =======================
+// JOB
+// =======================
+
+model Job {
+  id          String @id @default(uuid())
+  recruiterId String
+  recruiter   User   @relation(fields: [recruiterId], references: [id], onDelete: Cascade)
+
+  title              String
+  company            String
+  location           String?
+  employmentType     String?
+  requiredExperience Int?
+  description        String    @db.Text
+  requirements       String    @db.Text
+  responsibilities   String?   @db.Text
+  salary             String?
+  deadline           DateTime?
+  isActive           Boolean   @default(true)
+
+  latitude  Float? // Added for Map
+  longitude Float? // Added for Map
+  city      String? // Added for Filtering
+
+  applications JobApplication[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// =======================
+// JOB APPLICATION
+// =======================
+
+model JobApplication {
+  id          String  @id @default(uuid())
+  candidateId String
+  jobId       String
+  resumeId    String?
+
+  candidate CandidateProfile @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+  job       Job              @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  resume    Resume?          @relation(fields: [resumeId], references: [id], onDelete: SetNull)
+
+  status ApplicationStatus @default(PENDING)
+
+  rankingScore      Float?  @default(0.0)
+  similarityScore   Float?  @default(0.0)
+  candidateCategory String?
+  recommendation    String?
+
+  matchedSkills String? @db.Text
+  missingSkills String? @db.Text
+  experienceGap Int?
+
+  appliedAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([candidateId, jobId])
+  @@index([rankingScore(sort: Desc)])
+}
+
+// =======================
+// RECRUITER PROFILE
+// =======================
+
+model RecruiterProfile {
+  id     String @id @default(uuid())
+  userId String @unique
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  companyName        String
+  companyWebsite     String?
+  companyDescription String?
+  position           String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// =======================
+// ENUMS
+// =======================
+
+enum Role {
+  CANDIDATE
+  RECRUITER
+  ADMIN
+}
+
+enum TwoFactorMethod {
+  AUTHENTICATOR
+  EMAIL
+}
+
+enum ApplicationStatus {
+  PENDING
+  SHORTLISTED
+  INTERVIEW
+  REJECTED
+  HIRED
+}
+
+model CompanyFollower {
+  id          String           @id @default(uuid())
+  candidateId String
+  companyName String // Store the company name string
+  candidate   CandidateProfile @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+
+  @@unique([candidateId, companyName])
+}

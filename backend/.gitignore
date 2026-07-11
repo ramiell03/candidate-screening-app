@@ -1,0 +1,196 @@
+# compiled output
+/dist
+/node_modules
+/build
+
+# Logs
+logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+
+# OS
+.DS_Store
+
+# Tests
+/coverage
+/.nyc_output
+
+# IDEs and editors
+/.idea
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+
+# IDE - VSCode
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# dotenv environment variable files
+.env
+.env.development.local
+.env.test.local
+.env.production.local
+.env.local
+
+# temp directory
+.temp
+.tmp
+
+# Runtime data
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# Diagnostic reports (https://nodejs.org/api/report.html)
+report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
+
+/generated/prisma
+
+# =====================================================
+# PYTHON / MACHINE LEARNING / AI SERVICE
+# =====================================================
+
+# Python virtual environments
+venv/
+.venv/
+env/
+ENV/
+virtualenv/
+python-env/
+
+# Python cache files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Python packaging
+*.egg
+*.egg-info/
+dist/
+build/
+
+# Pip logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# Jupyter temporary files
+*.ipynb_checkpoints/
+
+
+# =====================================================
+# MACHINE LEARNING DATASETS
+# =====================================================
+
+# Large datasets
+datasets/
+data/
+
+# Keep folder structure
+!datasets/.gitkeep
+!data/.gitkeep
+
+
+# =====================================================
+# TRAINED MODELS / WEIGHTS
+# =====================================================
+
+# TensorFlow / Keras
+*.h5
+*.hdf5
+*.keras
+
+# PyTorch
+*.pt
+*.pth
+
+# ONNX
+*.onnx
+
+# Scikit-learn models
+*.pkl
+*.pickle
+*.joblib
+
+# Model checkpoints
+checkpoints/
+weights/
+models/
+
+# Keep empty model directory
+!models/.gitkeep
+
+
+# =====================================================
+# MACHINE LEARNING EXPERIMENTS
+# =====================================================
+
+# TensorBoard
+logs/
+
+# ML experiment tracking
+mlruns/
+wandb/
+runs/
+
+# Generated embeddings
+embeddings/
+
+# Vector databases
+faiss/
+vector_store/
+
+
+# =====================================================
+# PYTHON TESTING / QUALITY TOOLS
+# =====================================================
+
+.pytest_cache/
+
+.coverage
+
+htmlcov/
+
+.mypy_cache/
+
+.dmypy.json
+
+.pyre/
+
+
+# =====================================================
+# FASTAPI / BACKEND TEMP FILES
+# =====================================================
+
+# Uploaded files
+uploads/
+
+# Temporary processing files
+temp/
+tmp/
+
+# Extracted resumes/images
+processed_files/
+
+
+# =====================================================
+# ENVIRONMENT VARIABLES
+# =====================================================
+
+.env
+.env.*
+
+!.env.example
